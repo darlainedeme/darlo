@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const {threads,items,mix,cover,phone}=DARLO, byId=new Map(items.map(f=>[f.id,f]));
-const keys=Object.keys(threads), all=mix.map(id=>byId.get(id)), names={all:'All work',motion:'In motion',...threads};
+const keys=Object.keys(threads), all=mix.map(id=>byId.get(id)), names={all:'All work',...threads};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'), small=matchMedia('(max-width: 760px)');
 let paused=reduce.matches,series='all',tight=false,list=all,focused,paired=false,swipe;
 const gallery=$('#gallery'), wall=$('#wall'), viewer=$('#viewer'), directory=$('#directory'), mosaic=$('#mosaic');
@@ -13,7 +13,7 @@ const pathOf=t=>threads[t]?'#t/'+t:'#'+t;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const icon=n=>'<svg aria-hidden="true" viewBox="0 0 '+(n*5-1)+' '+(n*5-1)+'">'+Array.from({length:n*n},(_,i)=>'<rect x="'+i%n*5+'" y="'+Math.floor(i/n)*5+'" width="4" height="4"/>').join('')+'</svg>';
 $('#sun').innerHTML=Array.from({length:14},(_,i)=>'<rect x="18.2" y=".5" width="3.6" height="14.4" transform="rotate('+i*360/14+' 20 20)"/>').join('');
-$('#nt').textContent=keys.length; $('#na').textContent=items.length;$('#nv').textContent=items.filter(f=>f.clip).length;
+$('#nt').textContent=keys.length; $('#na').textContent=items.length;
 $('[data-action=roomy]').innerHTML=icon(2);$('[data-action=tight]').innerHTML=icon(3);
 function updateMotion(){
   for(const b of $$('.motion')){
@@ -125,7 +125,7 @@ function size(){
   wall.style.setProperty('--row',((wall.getBoundingClientRect().width-(n-1)*parseFloat(style.gap))/n)+'px');
 }
 function render(t,move=false){
-  series=t;list=t==='all'?all:t==='motion'?all.filter(f=>f.clip):items.filter(f=>f.t===t);
+  series=t;list=t==='all'?all:items.filter(f=>f.t===t);
   $('#section').innerHTML=names[t]+'<sup>'+list.length+'</sup>';
   const rail=$('#filters');
   rail.innerHTML=Object.keys(names).map(k=>'<a href="'+pathOf(k)+'" '+(k===t?'aria-current="page"':'')+'>'+names[k]+'</a>').join('');
@@ -156,6 +156,11 @@ function step(d){show(list[(list.indexOf(focused)+d+list.length)%list.length],pa
 function closeAll(){if(viewer.open)viewer.close();if(directory.open)directory.close();refresh()}
 function go(hash){
   closeAll();
+  // Keep old video-only bookmarks working in the mixed gallery.
+  if(hash==='#motion'){
+    hash='#all';
+    history.replaceState(history.state,'',hash);
+  }
   const id=hash.slice(1);
   if(!id||id==='start'){window.scrollTo(0,0);return}
   if(id.startsWith('p/')){
@@ -179,7 +184,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,a');if(!b)return;
   const d=b.dataset;
   if(d.action)actions[d.action]();
-  else if(d.id){const f=byId.get(d.id);if(mosaic.contains(b)){list=items.filter(o=>o.t===f.t)}else list=series==='all'?all:series==='motion'?all.filter(o=>o.clip):items.filter(o=>o.t===series);show(f)}
+  else if(d.id){const f=byId.get(d.id);if(mosaic.contains(b)){list=items.filter(o=>o.t===f.t)}else list=series==='all'?all:items.filter(o=>o.t===series);show(f)}
   else if(d.go){const f=byId.get(d.go);list=items.filter(o=>o.t===f.t);show(f,false,1);$('#series').focus({preventScroll:true})}
   else if(b.id==='series')navigate(pathOf(focused.t));
   else if(b.hash&&!e.metaKey&&!e.ctrlKey){e.preventDefault();navigate(b.hash)}
