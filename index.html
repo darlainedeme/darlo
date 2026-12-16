@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0b0a">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Darlo / Threads</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='%23ff3925'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="reel/n187-200.webp" fetchpriority="high">
+<link rel="stylesheet" href="threads.css">
+<script defer src="tone.js"></script><script defer src="collection.js"></script><script defer src="threads.js"></script>
+</head><body>
+<header class="top"><a class="mark" href="#start" aria-label="Darlo, back to the opening"><svg viewBox="0 0 40 40" aria-hidden="true" id="sun"></svg><span>Darlo</span></a>
+<nav><button data-action="index">Threads <sup id="nt"></sup></button><a href="#motion"><span class="short">Motion</span><span class="long">In motion</span><sup id="nv"></sup></a><a href="#all">All work <sup id="na"></sup></a><button class="motion" data-action="motion" aria-label="Pause motion"></button></nav>
+</header>
+<main id="start">
+<section id="opening" aria-label="Opening mosaic">
+<div id="cover">
+<div id="mosaic"><img src="reel/n187-200.webp" width="200" height="200" elementtiming="lead" fetchpriority="high" alt=""><video id="leadLoop" muted loop playsinline preload="auto" src="small/n187.mp4" poster="reel/n187-200.webp" aria-hidden="true"></video></div>
+<h1 aria-label="Darlo"><svg viewBox="0 0 516 201" preserveAspectRatio="none" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+<path d="M1 2H50Q100 2 100 50V151Q100 199 50 199H1ZM42 36V165H48Q59 165 59 151V50Q59 36 48 36Z"/>
+<path d="M122 2H184L205 199H163L161 163H144L141 199H101ZM146 129H159L153 38H152Z"/>
+<path d="M209 2H260Q307 2 307 44V66Q307 91 286 98Q307 103 307 131V175Q307 192 310 199H267Q265 193 265 176V130Q265 115 254 115H250V199H209ZM250 35V82H255Q266 82 266 69V48Q266 35 255 35Z"/>
+<path d="M315 2H357V163H407V199H315Z"/>
+<path d="M411 49Q411 0 463 0Q515 0 515 49V152Q515 201 463 201Q411 201 411 152ZM453 46V155Q453 168 463 168Q473 168 473 155V46Q473 33 463 33Q453 33 453 46Z"/>
+</svg></h1>
+</div>
+<div class="toolbar"><button data-action="index"><span class="accent">↓</span> Explore threads</button>
+<div class="tools"><button id="uncover" data-action="title" aria-label="Hide title" title="Hide title">Aa</button><button data-action="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-4m4-5c1-2 2-3 4-3h4m-4-4 4 4-4 4"/></svg> Shuffle</button></div></div>
+</section>
+<section id="gallery" aria-label="Collection">
+<div class="label"><h2 tabindex="-1" id="section"></h2><div id="sizes"><button data-action="roomy" aria-label="Large photographs"></button><button data-action="tight" aria-label="Contact sheet"></button></div></div>
+<div class="rail" id="filters"></div>
+<div id="wall"></div>
+</section>
+</main>
+<footer><a href="#start">Darlo ↑</a><a id="next"></a></footer>
+<dialog id="directory" aria-label="Threads"><div class="dhead"><strong>Threads</strong><button data-action="close" aria-label="Close thread index">×</button></div><div id="contents"></div></dialog>
+<dialog id="viewer" aria-label="Image viewer">
+<div class="vhead"><button id="series"></button><div><button id="compare" data-action="compare">Original</button><button data-action="motion" class="motion" aria-label="Pause motion"></button><button class="close" data-action="close" aria-label="Close viewer">×</button></div></div>
+<div id="stage"></div>
+<div id="vfoot"><button id="echo" data-action="echo"></button><div class="arrows"><span id="position"></span><button aria-label="Previous" data-action="prev">←</button><button aria-label="Next" data-action="next">→</button></div></div>
+</dialog>
+<noscript>Enable JavaScript to explore the photographs.</noscript></body></html>
