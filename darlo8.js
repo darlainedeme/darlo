@@ -213,6 +213,7 @@ function expand(n,lock=false){
   hot=n;
   [...mosaic.children].forEach((b,i)=>{
     b.classList.toggle('chosen',i===n);
+    if(i===n&&mobile.matches)b.querySelector('img').sizes='86vw';
     b.firstElementChild.setAttribute('aria-expanded',i===n);
   });
 }
@@ -222,7 +223,7 @@ function paintBands(){
     const [id,x,y]=pool[themeIndex%pool.length],desc=esc(byId.get(id).alt);
     const title=esc(label(key));
     return '<div class="band" data-index="'+i+'" style="--shade:'+ink+';--ox:'+x+'%;--oy:'+y+'%">'+
-      '<button class="tile" data-id="'+id+'" aria-label="'+colour+', '+desc+'">'+art(id,'cover',videos?'86vw':'(min-width:1300px) 50vw, 66vw',i===1||i===0)+'<span class="enlarge" aria-hidden="true">↗</span></button>'+
+      '<button class="tile" data-id="'+id+'" aria-label="'+colour+', '+desc+'">'+art(id,'cover',videos?(i===remembered?'86vw':'min(45vw,200px)'):'(min-width:1300px) 50vw, 66vw',i===1||i===0)+'<span class="enlarge" aria-hidden="true">↗</span></button>'+
       '<a href="'+path(key)+'" aria-label="'+colour+', open '+title+', '+count(key)+' works" style="--ink2:'+(i===5?'#fff':'#10100e')+'"><span>'+colour+'</span><sup>'+fmt(count(key))+'</sup><i aria-hidden="true">↗</i></a></div>';
   }).join('');
   replace(mosaic,body);
@@ -279,6 +280,7 @@ function setCover(next,remix=false,animate=true){
   if((animate||theme===3&&!scrollY)&&stepMotion()){
     [...mosaic.children].forEach((b,i)=>{
       const row=Math.floor(i/cols),col=i%cols;
+      if(theme===3&&!animate&&i===1)return;
       if(theme===3)b.animate([{transform:(phoneSize?'translateX(':'translateY(')+(col%2?'-':'')+'6%)',opacity:.36},{transform:'none',opacity:1}],{easing:'cubic-bezier(.2,.75,.3,1)',duration:480,delay:28*col+row*10,fill:'backwards'});
       else reveal(b,Math.min(230,(col+row)*23),theme===1?(i?24:-24):0);
     });
@@ -443,7 +445,15 @@ function go(hash,initial=false){
   if(style>=0)setCover(style,false,!initial);
   if(!id||id==='start'||style>=0){
     if(!drawn)setCover(theme,false,false);
-    if(initial||active!=='all')render('all');
+    if(initial){
+      // Draw the colour cover before instantiating the full gallery.
+      const initGallery=()=>{
+        if(!$('#heading').firstChild)render('all');
+        window.removeEventListener('scroll',initGallery);
+      };
+      window.addEventListener('scroll',initGallery,{passive:true});
+      requestAnimationFrame(()=>setTimeout(initGallery,160));
+    }else if(active!=='all'||!$('#heading').firstChild)render('all');
     window.scrollTo({top:0,behavior:!initial&&stepMotion()&&scrollY<innerHeight*2?'smooth':'instant'});
     return;
   }
