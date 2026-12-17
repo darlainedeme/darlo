@@ -2,23 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b0b0a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10100f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; media-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Darlo / Threads</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='13' fill='%23ff3925'/%3E%3C/svg%3E">
-<link rel="preload" as="image" href="reel/n187-200.webp" fetchpriority="high">
-<link rel="stylesheet" href="threads.css?v=all-work">
-<script defer src="tone.js"></script><script defer src="collection.js"></script><script defer src="threads.js?v=all-work"></script>
-</head><body>
-<header class="top"><a class="mark" href="#start" aria-label="Darlo, back to the opening"><svg viewBox="0 0 40 40" aria-hidden="true" id="sun"></svg><span>Darlo</span></a>
-<nav><button data-action="index">Threads <sup id="nt"></sup></button><a href="#all">All work <sup id="na"></sup></a><button class="motion" data-action="motion" aria-label="Pause motion"></button></nav>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath stroke='%23ff432c' stroke-width='5' d='M20 1v38M1 20h38M6 6l28 28M6 34L34 6'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="reel/n187-200.webp" imagesrcset="reel/n187-200.webp 200w,reel/n187-360.webp 360w" imagesizes="(max-width:700px) 25vw,(max-width:1000px) 17vw,13vw" fetchpriority="high">
+<link rel="stylesheet" href="darlo7.css?v=7">
+<script defer src="tone.js"></script><script defer src="collection.js"></script>
+<script defer src="weave.js?v=7"></script><script defer src="darlo7.js?v=7"></script>
+</head>
+<body>
+<a class="skip" href="#all">Skip to all work</a>
+<header class="top">
+<a class="mark" href="#start" aria-label="Darlo, back to opening"><svg id="sun" viewBox="0 0 40 40" aria-hidden="true"></svg>Darlo</a>
+<nav aria-label="Portfolio"><a href="#all">All work<sup id="na"></sup></a>
+<button data-do="index" aria-haspopup="dialog">Threads<sup id="nt"></sup><svg class="knot" viewBox="0 0 30 24" aria-hidden="true"><path d="M1 6h5c8 0 8 12 16 12h7M1 18h5C14 18 14 6 22 6h7"/></svg></button></nav>
 </header>
 <main id="start">
-<section id="opening" aria-label="Opening mosaic">
+<section id="opening" aria-label="Cover studies">
 <div id="cover">
-<div id="mosaic"><img src="reel/n187-200.webp" width="200" height="200" elementtiming="lead" fetchpriority="high" alt=""><video id="leadLoop" muted loop playsinline preload="auto" src="small/n187.mp4" poster="reel/n187-200.webp" aria-hidden="true"></video></div>
+<div id="mosaic"></div>
+<svg id="cord" aria-hidden="true"><path/><circle r="5"/><circle r="5"/></svg>
 <h1 aria-label="Darlo"><svg viewBox="0 0 516 201" preserveAspectRatio="none" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
 <path d="M1 2H50Q100 2 100 50V151Q100 199 50 199H1ZM42 36V165H48Q59 165 59 151V50Q59 36 48 36Z"/>
 <path d="M122 2H184L205 199H163L161 163H144L141 199H101ZM146 129H159L153 38H152Z"/>
@@ -26,21 +32,44 @@
 <path d="M315 2H357V163H407V199H315Z"/>
 <path d="M411 49Q411 0 463 0Q515 0 515 49V152Q515 201 463 201Q411 201 411 152ZM453 46V155Q453 168 463 168Q473 168 473 155V46Q473 33 463 33Q453 33 453 46Z"/>
 </svg></h1>
+<button class="stamp" data-do="pair" aria-label="Open this pair" hidden>
+<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 0 45 13 56 3 56 17 70 12 65 25 79 24 69 35 80 40 68 46 77 56 64 55 68 69 55 63 55 77 45 68 40 80 34 67 24 77 24 63 10 68 15 55 1 56 11 45 0 40 12 34 3 24 16 25 12 11 25 17 25 3 35 12Z"/><path d="M25 40h30M35 30 25 40l10 10M45 30l10 10-10 10"/></svg></button>
 </div>
-<div class="toolbar"><button data-action="index"><span class="accent">↓</span> Explore threads</button>
-<div class="tools"><button id="uncover" data-action="title" aria-label="Hide title" title="Hide title">Aa</button><button data-action="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3c2 0 3-1 5-4m4-5c1-2 2-3 4-3h4m-4-4 4 4-4 4"/></svg> Shuffle</button></div></div>
+<div class="bar">
+<button class="explore" data-do="index" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v21m-9-9 9 9 9-9"/></svg><span>Explore threads</span></button>
+<div id="editions" role="group" aria-label="Choose a cover design"></div>
+<div class="tools"><button id="letter" data-do="title" title="Hide lettering" aria-label="Hide lettering" aria-pressed="false">Aa</button>
+<button data-do="shuffle" aria-label="Shuffle cover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h3c8 0 8 12 16 12h2m-5-5 5 5-5 5M1 18h3c3 0 5-2 6-4m4-5c1-2 3-3 6-3h2m-5-5 5 5-5 5"/></svg><span>Shuffle</span></button></div>
+</div>
 </section>
-<section id="gallery" aria-label="Collection">
-<div class="label"><h2 tabindex="-1" id="section"></h2><div id="sizes"><button data-action="roomy" aria-label="Large photographs"></button><button data-action="tight" aria-label="Contact sheet"></button></div></div>
-<div class="rail" id="filters"></div>
+<section id="gallery" aria-labelledby="heading">
+<div class="label"><h2 id="heading" tabindex="-1"></h2>
+<div class="sizes" role="group" aria-label="Image size">
+<button aria-label="Large images" title="Large images" data-do="roomy"></button>
+<button aria-label="Contact sheet" title="Contact sheet" data-do="tight"></button>
+</div></div>
+<div id="switch">
+<button class="listBtn" data-do="index" aria-label="Browse all threads" title="Browse all threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h3m3 0h16M1 12h3m3 0h16M1 19h3m3 0h16"/></svg></button>
+<div class="rail" id="filters" role="navigation" aria-label="Threads"></div>
+<button data-do="more" aria-label="Show more threads" class="more">→</button>
+</div>
 <div id="wall"></div>
+<div id="related"></div>
 </section>
 </main>
-<footer><a href="#start">Darlo ↑</a><a id="next"></a></footer>
-<dialog id="directory" aria-label="Threads"><div class="dhead"><strong>Threads</strong><button data-action="close" aria-label="Close thread index">×</button></div><div id="contents"></div></dialog>
-<dialog id="viewer" aria-label="Image viewer">
-<div class="vhead"><button id="series"></button><div><button id="compare" data-action="compare">Original</button><button data-action="motion" class="motion" aria-label="Pause motion"></button><button class="close" data-action="close" aria-label="Close viewer">×</button></div></div>
-<div id="stage"></div>
-<div id="vfoot"><button id="echo" data-action="echo"></button><div class="arrows"><span id="position"></span><button aria-label="Previous" data-action="prev">←</button><button aria-label="Next" data-action="next">→</button></div></div>
+<footer><a href="#start">Darlo ↑</a><button id="motion" data-do="motion"></button><button data-do="index">Threads ↗</button></footer>
+<dialog id="directory" aria-labelledby="browse">
+<div class="dtop"><div class="dhead"><h2 id="browse">Threads</h2><button class="close" aria-label="Close thread index" data-do="close">×</button></div>
+<div id="groups" class="rail" role="group" aria-label="Filter threads"></div></div>
+<div id="entries"></div>
 </dialog>
-<noscript>Enable JavaScript to explore the photographs.</noscript></body></html>
+<dialog id="viewer" aria-label="Photograph and video viewer">
+<div class="vhead"><button id="back" data-do="back"></button><div><button id="compare" data-do="compare">Original</button><button class="close" aria-label="Close viewer" data-do="close">×</button></div></div>
+<div id="stage"></div>
+<div class="vfoot"><button id="echo" data-do="echo"></button><button id="freeze" data-do="motion"></button><div class="arrows"><span id="position" aria-live="polite"></span><button aria-label="Previous" data-do="prev">←</button><button aria-label="Next" data-do="next">→</button></div></div>
+<div id="joins" class="rail" aria-label="Related threads"></div>
+</dialog>
+<p id="status" class="sr" role="status"></p>
+<noscript>Enable JavaScript to explore Darlo’s photographs and videos.</noscript>
+</body>
+</html>
